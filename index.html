@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#081526">
+<title>CareConnect AI | Intelligent Patient Triage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="#"><span class="brand-mark"><i class="pulse-line"></i><i class="pulse-dot"></i></span><span>CareConnect<span class="brand-ai">AI</span><small>INTELLIGENT CARE PLATFORM</small></span></a>
+  <div class="side-label">WORKSPACE</div>
+  <button class="nav-link active" data-page="overview"><span>▦</span> Overview</button>
+  <button class="nav-link" data-page="triage"><span>✚</span> Symptom checker <b class="nav-new">AI</b></button>
+  <button class="nav-link" data-page="appointments"><span>▣</span> Appointments</button>
+  <button class="nav-link" data-page="records"><span>▤</span> Health records</button>
+  <div class="side-label side-gap">CARE TEAM</div>
+  <button class="nav-link" data-page="clinician"><span>♧</span> Clinician dashboard</button>
+  <button class="nav-link" data-page="alerts"><span>♢</span> Emergency alerts <b class="alert-count" id="alertCount">0</b></button>
+  <div class="sidebar-bottom">
+    <div class="help-card"><div class="help-icon">?</div><strong>Need urgent help?</strong><p>For a life-threatening emergency, call emergency services now.</p><button id="emergencyHelp">Emergency guidance ↗</button></div>
+    <div class="user-mini"><div class="avatar" id="miniAvatar">P</div><div><strong id="miniName">Patient Demo</strong><small id="miniRole">Patient account</small></div><button id="logoutBtn" title="Sign out">↪</button></div>
+  </div>
+</aside>
+<main class="main-area">
+<header class="topbar"><button class="mobile-menu" id="menuBtn">☰</button><div class="crumb"><span>Workspace</span><b>/</b><strong id="pageCrumb">Overview</strong></div><div class="top-actions"><div class="secure-pill"><span></span> Demo environment</div><button class="icon-btn" id="notificationBtn" title="Notifications">♧<i id="notificationDot"></i></button><button class="top-avatar" id="profileBtn">P</button></div></header>
+<div class="content">
+<section class="page active" id="page-overview">
+  <div class="welcome-row"><div><div class="eyebrow"><span class="eyebrow-dot"></span> YOUR CARE, CONNECTED</div><h1>Good day, <span id="welcomeName">there</span>.</h1><p class="subhead">Your health journey, supported by intelligent triage and connected care.</p></div><button class="btn btn-primary" data-goto="triage">＋ Start symptom check</button></div>
+  <div class="notice-strip"><span class="notice-symbol">ⓘ</span><p><strong>CareConnect AI is a support tool, not a diagnosis.</strong> If you may be experiencing a medical emergency, call your local emergency number immediately. Do not wait for an online assessment.</p><button id="noticeClose">×</button></div>
+  <div class="stat-grid">
+    <article class="stat-card"><div class="stat-top"><span>My assessments</span><span class="stat-icon cyan">⌁</span></div><strong id="statAssessments">0</strong><small>Symptom checks completed</small></article>
+    <article class="stat-card"><div class="stat-top"><span>Next appointment</span><span class="stat-icon violet">▣</span></div><strong id="statAppointment">—</strong><small id="statAppointmentSub">No appointment scheduled</small></article>
+    <article class="stat-card"><div class="stat-top"><span>Care team alerts</span><span class="stat-icon amber">♢</span></div><strong id="statAlerts">0</strong><small>Alerts in this demo account</small></article>
+    <article class="stat-card"><div class="stat-top"><span>Health profile</span><span class="stat-icon green">♡</span></div><strong id="profileStatus">Incomplete</strong><small>Keep your information up to date</small></article>
+  </div>
+  <div class="section-heading"><div><h2>Quick actions</h2><p>Get started with your care workspace.</p></div></div>
+  <div class="quick-grid">
+    <button class="quick-card" data-goto="triage"><span class="quick-icon cyan">✚</span><strong>Check symptoms</strong><p>Share how you're feeling and receive guidance.</p><span class="quick-arrow">→</span></button>
+    <button class="quick-card" data-goto="appointments"><span class="quick-icon violet">▣</span><strong>Book an appointment</strong><p>Request a consultation with the care team.</p><span class="quick-arrow">→</span></button>
+    <button class="quick-card" data-goto="records"><span class="quick-icon green">▤</span><strong>Update health profile</strong><p>Review your basic health information.</p><span class="quick-arrow">→</span></button>
+  </div>
+  <div class="two-col">
+    <article class="panel"><div class="panel-head"><div><h3>Recent activity</h3><p>Your latest activity across CareConnect AI.</p></div><button class="text-btn" data-goto="records">View records →</button></div><div id="activityList" class="activity-list"><div class="empty-state"><span>⌁</span><strong>No activity yet</strong><p>Your symptom checks and appointments will appear here.</p></div></div></article>
+    <article class="panel care-panel"><div class="panel-head"><div><h3>Care guidance</h3><p>Helpful reminders for safer care.</p></div><span class="sparkle">✧</span></div><div class="guidance-item"><span class="guide-num">01</span><div><strong>Be specific about symptoms</strong><p>Include when symptoms started, how severe they feel, and what makes them better or worse.</p></div></div><div class="guidance-item"><span class="guide-num">02</span><div><strong>Keep your profile current</strong><p>Accurate allergies and medication information can help clinicians understand your needs.</p></div></div><div class="guidance-item"><span class="guide-num">03</span><div><strong>Know when to get urgent help</strong><p>Severe or rapidly worsening symptoms need prompt in-person medical attention.</p></div></div></article>
+  </div>
+</section>
+<section class="page" id="page-triage">
+  <div class="page-title"><div><div class="eyebrow"><span class="eyebrow-dot"></span> AI-ASSISTED ASSESSMENT</div><h1>Symptom checker</h1><p class="subhead">Tell us what's happening. We'll organize your information and suggest a next step.</p></div><span class="ai-status"><i></i> Triage assistant ready</span></div>
+  <div class="notice-strip warning-strip"><span class="notice-symbol">!</span><p><strong>Emergency warning:</strong> If you have chest pain, severe difficulty breathing, signs of stroke, heavy bleeding, loss of consciousness, or another life-threatening symptom, call emergency services now. This tool must not delay care.</p></div>
+  <div class="triage-layout">
+    <form class="panel triage-form" id="triageForm">
+      <div class="form-step"><span>01</span><div><h3>Patient information</h3><p>Basic details help put your symptoms in context.</p></div></div>
+      <div class="form-grid"><label>Full name<input id="patientName" placeholder="Your name" required maxlength="70"></label><label>Age<input id="patientAge" type="number" min="1" max="120" placeholder="Age" required></label><label>Sex at birth <select id="patientSex"><option value="">Prefer not to say</option><option>Female</option><option>Male</option><option>Intersex</option></select></label><label>How long have you felt this way?<select id="duration"><option value="">Select duration</option><option>Just started</option><option>Less than 24 hours</option><option>1–3 days</option><option>4–7 days</option><option>More than a week</option><option>Recurring</option></select></label></div>
+      <div class="form-step"><span>02</span><div><h3>Describe your symptoms</h3><p>Use your own words. Include location, timing and what you are experiencing.</p></div></div>
+      <label class="full-label">What symptoms are you experiencing?<textarea id="symptoms" rows="5" minlength="8" maxlength="1500" placeholder="Example: I've had a headache since yesterday afternoon. It feels like pressure around my forehead..." required></textarea><small class="field-hint">Be as descriptive as possible. Do not include passwords or financial information.</small></label>
+      <div class="form-grid"><label>Severity right now<select id="severity" required><option value="">Choose severity</option><option value="1">1 — Mild</option><option value="2">2 — Mild to moderate</option><option value="3">3 — Moderate</option><option value="4">4 — Moderate to severe</option><option value="5">5 — Severe</option></select></label><label>Have symptoms worsened?<select id="worsening"><option>No</option><option>Yes</option><option>Not sure</option></select></label></div>
+      <div class="form-step"><span>03</span><div><h3>Relevant health context</h3><p>Optional details that may be useful to a healthcare professional.</p></div></div>
+      <div class="form-grid"><label>Existing conditions<input id="conditions" placeholder="e.g. asthma, diabetes (optional)" maxlength="300"></label><label>Current medications<input id="medications" placeholder="Medication names (optional)" maxlength="300"></label></div>
+      <label class="full-label">Known allergies<input id="allergies" placeholder="List allergies or write 'None known'" maxlength="300"></label>
+      <label class="consent-line"><input type="checkbox" id="consent" required><span>I understand this is an educational demo and not a medical diagnosis or substitute for professional care.</span></label>
+      <button class="btn btn-primary btn-wide" type="submit" id="analyzeBtn"><span>✧</span> Analyze symptoms <span>→</span></button>
+      <p class="privacy-note">Demo mode: information is stored only in this browser. Do not enter real patient data.</p>
+    </form>
+    <aside class="panel triage-side"><div class="side-ai-art"><div class="orb"><span>✧</span></div><div><b>CareConnect</b><small>AI TRIAGE ENGINE</small></div></div><h3>How triage works</h3><div class="process-step"><span>1</span><div><strong>Understand</strong><p>Symptom details are organized for review.</p></div></div><div class="process-step"><span>2</span><div><strong>Prioritize</strong><p>Potential warning signs are highlighted for urgent attention.</p></div></div><div class="process-step"><span>3</span><div><strong>Connect</strong><p>A care-team alert can be created in this demo workflow.</p></div></div><div class="side-disclaimer"><b>Important</b><p>Automated triage can be wrong. A qualified healthcare professional must assess clinical decisions.</p></div></aside>
+  </div>
+  <div id="triageResult" class="panel result-panel hidden"></div>
+</section>
+<section class="page" id="page-appointments">
+  <div class="page-title"><div><div class="eyebrow"><span class="eyebrow-dot"></span> CONNECT WITH CARE</div><h1>Appointments</h1><p class="subhead">Request a consultation and keep track of your upcoming visits.</p></div><button class="btn btn-primary" id="newAppointmentBtn">＋ Request appointment</button></div>
+  <div class="appointment-banner"><div><span class="banner-icon">▣</span><div><strong>Care that fits your schedule</strong><p>Submit a request and your care team can follow up to confirm availability.</p></div></div><span class="banner-tag">DEMO WORKFLOW</span></div>
+  <div class="section-heading"><div><h2>Your appointments</h2><p>Requests saved in this browser.</p></div></div><div id="appointmentList" class="appointment-list"></div>
+</section>
+<section class="page" id="page-records">
+  <div class="page-title"><div><div class="eyebrow"><span class="eyebrow-dot"></span> PERSONAL HEALTH SPACE</div><h1>Health records</h1><p class="subhead">Manage your profile details and review previous symptom assessments.</p></div><button class="btn btn-primary" id="editProfileBtn">✎ Edit profile</button></div>
+  <div class="records-grid"><article class="panel"><div class="panel-head"><div><h3>Personal health profile</h3><p>Your information in this demo account.</p></div><span class="profile-badge">PRIVATE DEMO</span></div><div id="healthProfile" class="profile-details"></div></article><article class="panel"><div class="panel-head"><div><h3>Assessment history</h3><p>Previously completed symptom checks.</p></div></div><div id="assessmentHistory" class="history-list"></div></article></div>
+</section>
+<section class="page" id="page-clinician">
+  <div class="page-title"><div><div class="eyebrow"><span class="eyebrow-dot"></span> CARE TEAM WORKSPACE</div><h1>Clinician dashboard</h1><p class="subhead">Review triage submissions and prioritize follow-up in this demonstration.</p></div><span class="role-chip">CARE TEAM VIEW · DEMO</span></div>
+  <div class="notice-strip"><span class="notice-symbol">ⓘ</span><p>This dashboard contains demo submissions from this browser only. It is not monitored by a real healthcare professional.</p></div>
+  <div class="stat-grid clinician-stats"><article class="stat-card"><div class="stat-top"><span>Total submissions</span><span class="stat-icon cyan">⌁</span></div><strong id="clinTotal">0</strong><small>All recorded assessments</small></article><article class="stat-card"><div class="stat-top"><span>Urgent flagged</span><span class="stat-icon red">!</span></div><strong id="clinUrgent">0</strong><small>Require immediate professional review</small></article><article class="stat-card"><div class="stat-top"><span>Follow-up queue</span><span class="stat-icon amber">◷</span></div><strong id="clinQueue">0</strong><small>Non-emergency submissions</small></article></div>
+  <article class="panel"><div class="panel-head"><div><h3>Triage queue</h3><p>Latest patient submissions.</p></div><button class="text-btn" id="refreshClinician">↻ Refresh</button></div><div class="table-wrap"><table><thead><tr><th>Patient</th><th>Submitted</th><th>Severity</th><th>Priority</th><th>Action</th></tr></thead><tbody id="clinicianRows"><tr><td colspan="5" class="table-empty">No submissions yet.</td></tr></tbody></table></div></article>
+</section>
+<section class="page" id="page-alerts">
+  <div class="page-title"><div><div class="eyebrow"><span class="eyebrow-dot"></span> SAFETY & NOTIFICATIONS</div><h1>Emergency alerts</h1><p class="subhead">Review high-priority flags generated by symptom assessments.</p></div><span class="alert-live"><i></i> Local demo alerts</span></div>
+  <div class="notice-strip warning-strip"><span class="notice-symbol">!</span><p>These alerts are saved locally and are <strong>not sent to emergency services or healthcare professionals.</strong> For urgent symptoms, call emergency services directly.</p></div>
+  <div id="alertList" class="alert-list"></div>
+</section>
+<footer class="footer"><span>© 2026 CareConnect AI</span><span>Built for connected, informed care <i>✧</i></span><span>Demo prototype · Not for clinical use</span></footer>
+</div>
+</main>
+</div>
+<div class="modal-backdrop hidden" id="modalBackdrop"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose">×</button><div id="modalContent"></div></div></div>
+<div class="toast-wrap" id="toastWrap"></div>
+<script src="api.js"></script><script src="script.js"></script>
+</body></html>
